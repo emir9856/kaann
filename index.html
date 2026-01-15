@@ -1,0 +1,832 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <title>Cesaret Testi</title>
+  <style>
+    :root{
+      --bg1:#0b0f1a; --bg2:#05060a;
+      --text:#e9eefc; --muted:#a8b3d6;
+      --good:#39d98a; --bad:#ff4d4d; --warn:#ffd24a;
+      --line:rgba(255,255,255,.08);
+      --shadow: 0 20px 60px rgba(0,0,0,.6);
+      --radius:18px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background: radial-gradient(1200px 800px at 20% 10%, #16224a 0%, transparent 55%),
+                  radial-gradient(900px 700px at 80% 30%, #2a1232 0%, transparent 55%),
+                  linear-gradient(180deg, var(--bg1), var(--bg2));
+      overflow:hidden;
+    }
+    .wrap{
+      height:100%;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+    }
+    .card{
+      width:min(760px, 96vw);
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+      position:relative;
+    }
+    .topbar{
+      padding:18px 18px 14px;
+      border-bottom:1px solid var(--line);
+      display:flex;
+      gap:12px;
+      align-items:center;
+      justify-content:space-between;
+      background:rgba(0,0,0,.15);
+    }
+    .badge{
+      font-size:12px;
+      color:var(--muted);
+      letter-spacing:.3px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+    }
+    .dot{
+      width:9px;height:9px;border-radius:50%;
+      background:var(--good);
+      box-shadow:0 0 18px rgba(57,217,138,.55);
+    }
+    .title{
+      font-weight:800;
+      font-size:18px;
+      letter-spacing:.2px;
+    }
+    .content{ padding:18px; }
+
+    .hero{
+      padding:18px;
+      border-radius:14px;
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(0,0,0,.08));
+      border:1px solid var(--line);
+    }
+    .hero h1{
+      margin:0 0 8px;
+      font-size:28px;
+      line-height:1.1;
+      letter-spacing:.2px;
+    }
+    .hero p{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.55;
+    }
+
+    .btnrow{
+      display:flex;
+      gap:12px;
+      margin-top:16px;
+      flex-wrap:wrap;
+    }
+    button{
+      appearance:none;
+      border:0;
+      border-radius:14px;
+      padding:14px 16px;
+      font-weight:800;
+      font-size:15px;
+      cursor:pointer;
+      transition: transform .08s ease, filter .12s ease, opacity .12s ease;
+      user-select:none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    button:active{ transform: scale(.98); }
+    .btn-primary{
+      background: linear-gradient(180deg, #42ffad, #21c97b);
+      color:#04150c;
+      flex:1;
+      min-width:180px;
+    }
+    .btn-ghost{
+      background: rgba(255,255,255,.06);
+      color:var(--text);
+      border:1px solid var(--line);
+      flex:1;
+      min-width:180px;
+    }
+
+    .q{
+      margin-top:16px;
+      padding:18px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: rgba(0,0,0,.16);
+    }
+    .qhead{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:12px;
+      margin-bottom:12px;
+    }
+    .qnum{
+      font-weight:900;
+      color:var(--warn);
+      font-size:12px;
+      letter-spacing:.5px;
+      text-transform:uppercase;
+    }
+    .qtext{
+      font-size:18px;
+      font-weight:800;
+      margin:6px 0 0;
+      line-height:1.25;
+    }
+    .hint{
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.35;
+      margin:0;
+      max-width:360px;
+      text-align:right;
+    }
+    .choices{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+      margin-top:10px;
+    }
+    @media (max-width:520px){
+      .choices{grid-template-columns:1fr;}
+      .hint{text-align:left}
+    }
+    .choice{
+      background: rgba(255,255,255,.06);
+      border:1px solid var(--line);
+      color:var(--text);
+      text-align:left;
+      padding:14px 14px;
+      border-radius:14px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+    .choice small{
+      color:var(--muted);
+      font-weight:700;
+      font-size:12px;
+    }
+
+    .meter{
+      margin-top:14px;
+      display:flex;
+      gap:10px;
+      align-items:center;
+      color:var(--muted);
+      font-size:12px;
+    }
+    .bar{
+      height:8px;
+      flex:1;
+      border-radius:999px;
+      background: rgba(255,255,255,.08);
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.08);
+    }
+    .fill{
+      height:100%;
+      width:0%;
+      border-radius:999px;
+      background: linear-gradient(90deg, rgba(57,217,138,.9), rgba(255,210,74,.9), rgba(255,77,77,.9));
+      transition: width .25s ease;
+    }
+
+    /* TAKEOVER OVERLAY */
+    .overlay{
+      position:fixed;
+      inset:0;
+      background: radial-gradient(900px 600px at 50% 20%, rgba(255,0,0,.12), transparent 60%),
+                  linear-gradient(180deg, rgba(0,0,0,.92), rgba(0,0,0,.96));
+      display:none;
+      z-index:9999;
+      color:#f2f2f2;
+      overflow:hidden;
+    }
+    .overlay.on{display:block;}
+    .scan{
+      height:100%;
+      padding:18px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+    }
+    .scanbox{
+      width:min(860px, 96vw);
+      border-radius:22px;
+      border:1px solid rgba(255,255,255,.14);
+      background: rgba(10,10,10,.5);
+      box-shadow: 0 30px 90px rgba(0,0,0,.8);
+      overflow:hidden;
+      position:relative;
+    }
+    .scanhead{
+      padding:16px 18px;
+      border-bottom:1px solid rgba(255,255,255,.12);
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      background: rgba(255,0,0,.06);
+    }
+    .alert{
+      display:flex; align-items:center; gap:10px;
+      font-weight:900;
+      letter-spacing:.5px;
+      text-transform:uppercase;
+      font-size:12px;
+      color:#ffd6d6;
+    }
+    .sirens{
+      width:10px;height:10px;border-radius:50%;
+      background:var(--bad);
+      box-shadow:0 0 24px rgba(255,77,77,.8);
+      animation: pulse .8s infinite;
+    }
+    @keyframes pulse{ 0%,100%{transform:scale(1)} 50%{transform:scale(1.35)} }
+    .scanbody{ padding:18px; }
+    .big{
+      font-size:22px;
+      font-weight:900;
+      margin:0 0 8px;
+      line-height:1.2;
+    }
+    .sub{
+      margin:0;
+      color:#d0d0d0;
+      font-size:13px;
+      line-height:1.5;
+    }
+    .log{
+      margin-top:14px;
+      padding:14px;
+      border-radius:16px;
+      background: rgba(0,0,0,.55);
+      border:1px solid rgba(255,255,255,.12);
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size:12px;
+      line-height:1.45;
+      height:230px;
+      overflow:auto;
+      color:#eaeaea;
+    }
+    .log .w{color:#ffd24a}
+    .log .r{color:#ff7676}
+    .log .g{color:#67ffb8}
+    .prog{
+      margin-top:14px;
+      display:flex;
+      align-items:center;
+      gap:12px;
+      color:#d9d9d9;
+      font-size:12px;
+    }
+    .pbar{
+      flex:1;
+      height:10px;
+      border-radius:999px;
+      overflow:hidden;
+      border:1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.06);
+    }
+    .pfill{
+      width:0%;
+      height:100%;
+      background: linear-gradient(90deg, rgba(255,77,77,.95), rgba(255,210,74,.95), rgba(57,217,138,.95));
+      transition: width .18s linear;
+    }
+    .glitch{
+      position:absolute;
+      inset:-40px;
+      pointer-events:none;
+      opacity:.22;
+      mix-blend-mode:screen;
+      background:
+        repeating-linear-gradient(0deg, rgba(255,255,255,.08) 0 1px, transparent 1px 5px),
+        radial-gradient(600px 280px at 40% 20%, rgba(255,0,0,.25), transparent 70%),
+        radial-gradient(520px 260px at 70% 60%, rgba(0,255,180,.18), transparent 70%);
+      animation: drift 2.5s infinite linear;
+    }
+    @keyframes drift{
+      0%{transform:translate3d(0,0,0)}
+      50%{transform:translate3d(10px,-8px,0)}
+      100%{transform:translate3d(0,0,0)}
+    }
+    .shake{ animation: shake .12s linear 0s 14; }
+    @keyframes shake{
+      0%{transform:translate(0,0)}
+      25%{transform:translate(2px,-2px)}
+      50%{transform:translate(-2px,2px)}
+      75%{transform:translate(2px,2px)}
+      100%{transform:translate(-2px,-2px)}
+    }
+
+    .final{
+      margin-top:16px;
+      padding:18px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background: linear-gradient(180deg, rgba(57,217,138,.10), rgba(255,255,255,.03));
+    }
+    .final h2{margin:0 0 8px; font-size:22px}
+    .final p{margin:0; color:var(--muted); line-height:1.55}
+    .mini{
+      margin-top:10px;
+      padding:12px 14px;
+      border-radius:12px;
+      background: rgba(0,0,0,.14);
+      border:1px solid var(--line);
+      color:var(--muted);
+      font-size:12px;
+      line-height:1.5;
+    }
+    .hidden{display:none !important;}
+  </style>
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="card" id="card">
+      <div class="topbar">
+        <div class="badge">
+          <span class="dot" id="statusDot"></span>
+          <span id="statusText">Sistem hazır</span>
+        </div>
+        <div class="title">Cesaret Testi</div>
+      </div>
+      <div class="content" id="app"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="overlay" aria-hidden="true">
+    <div class="glitch"></div>
+    <div class="scan">
+      <div class="scanbox" id="scanbox">
+        <div class="scanhead">
+          <div class="alert"><span class="sirens"></span> Kritik uyarı: Şüpheli erişim</div>
+          <div style="font-family:ui-monospace,monospace;font-size:12px;color:#d9d9d9">
+            Protokol: X-TRACE / Seviye: 5
+          </div>
+        </div>
+        <div class="scanbody">
+          <p class="big" id="ovTitle">Cihaz üzerinde anomali tespit edildi.</p>
+          <p class="sub" id="ovSub">Güvenlik katmanı devrede. Çıkış geçici olarak kısıtlandı. Doğrulama başlıyor…</p>
+
+          <div class="prog">
+            <div class="pbar"><div class="pfill" id="pfill"></div></div>
+            <div id="pct">0%</div>
+          </div>
+
+          <div class="log" id="log"></div>
+
+          <div class="btnrow" style="margin-top:14px">
+            <button class="btn-ghost" id="fakeBtn" type="button" disabled>İptal (devre dışı)</button>
+            <button class="btn-primary" id="continueBtn" type="button" style="display:none">Devam</button>
+          </div>
+
+          <div class="mini" id="safeNote" style="margin-top:12px; border-color:rgba(255,255,255,.12)">
+          .
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+(function(){
+  const app = document.getElementById('app');
+  const statusText = document.getElementById('statusText');
+  const statusDot  = document.getElementById('statusDot');
+
+  const overlay    = document.getElementById('overlay');
+  const scanbox    = document.getElementById('scanbox');
+  const logEl      = document.getElementById('log');
+  const pfill      = document.getElementById('pfill');
+  const pctEl      = document.getElementById('pct');
+  const continueBtn= document.getElementById('continueBtn');
+
+  function guessOS(){
+    const ua = navigator.userAgent || "";
+    if (/android/i.test(ua)) return "Android";
+    if (/iPhone|iPad|iPod/i.test(ua)) return "iOS";
+    if (/Windows/i.test(ua)) return "Windows";
+    if (/Mac OS X/i.test(ua)) return "macOS";
+    return "Bilinmiyor";
+  }
+  function nowTime(){
+    const d = new Date();
+    return d.toLocaleTimeString('tr-TR', {hour12:false});
+  }
+  function vib(ms){
+    try { if (navigator.vibrate) navigator.vibrate(ms); } catch(e){}
+  }
+  function clamp(n,min,max){ return Math.max(min, Math.min(max, n)); }
+  function setStatus(ok=true, txt="Sistem hazır"){
+    statusText.textContent = txt;
+    statusDot.style.background = ok ? "var(--good)" : "var(--bad)";
+    statusDot.style.boxShadow = ok ? "0 0 18px rgba(57,217,138,.55)" : "0 0 24px rgba(255,77,77,.75)";
+  }
+
+  // 10 soru
+  const quiz = [
+    {
+      q: "Çankırılı mı Yozgatlı mı daha iyi??",
+      a: [
+        {t:"Çankırılı", s:"Not: Cesur seçim"},
+        {t:"Yozgatlı", s:"Not: Daha da cesur"}
+      ],
+      harsh: "Kayıt: Bölgesel iddia işleniyor."
+    },
+    {
+      q: "Arkadaşlarına “5 dakikaya geliyorum” deyip 30 dakika sonra gittin mi?",
+      a: [
+        {t:"Olmadı", s:"Not: İddialı cevap"},
+        {t:"Olmuştur", s:"Not: Dürüstlük puanı"}
+      ],
+      harsh: "Analiz: Zaman algısı ölçülüyor."
+    },
+    {
+      q: "Gave mi çay mı?",
+      a: [
+        {t:"Kahve", s:"Not: Net karar"},
+        {t:"Çay", s:"Not: Klasik seçim"}
+      ],
+      harsh: "Kayıt: Tercih profili yazılıyor."
+    },
+    {
+      q: "Hiç “Garıya gittin mi?",
+      a: [
+        {t:"Hayır", s:"Not: Nadir görülen cevap"},
+        {t:"Evet", s:"Not: Gerçekçi yaklaşım"}
+      ],
+      harsh: "Gözlem: Sorumluluk eğrisi hesaplanıyor."
+    },
+    {
+      q: "Pavyon mu meyhane mi?",
+      a: [
+        {t:"Meyhane", s:"Not: ‘Kalite’ savunması"},
+        {t:"Pavyon", s:"Not: ‘Hikâye’ savunması"}
+      ],
+      harsh: "Kayıt: Gece modu seçildi."
+    },
+    {
+      q: "Sigara içiyor musun?",
+      a: [
+        {t:"Hayır", s:"Not: Temiz sayfa"},
+        {t:"Evet", s:"Not: Klasik insan"}
+      ],
+      harsh: "Analiz: Alışkanlık kontrolü."
+    },
+    {
+      q: "Sevgilin mi gardaşın(E) mı?",
+      a: [
+        {t:"Sevgilim", s:"Not: Tehlikeli cevap"},
+        {t:"Gardaşım", s:"Not: Daha tehlikeli"}
+      ],
+      harsh: "Uyarı: Sosyal risk puanı yükseldi."
+    },
+    {
+      q: "Sence bu testin sonu iyi mi bitecek?",
+      a: [
+        {t:"Evet", s:"Not: Fazla iyimsersin"},
+        {t:"Hayır", s:"Not: Doğruya yakınsın"}
+      ],
+      harsh: "Kilit aşaması yaklaşıyor."
+    },
+    {
+      q: "Az önce ekranda olanları görünce korktun mu? (yapraaaam)",
+      a: [
+        {t:"Hayır", s:"Not: Sert duruş"},
+        {t:"Evet, bir tık", s:"Not: İnsanî tepki"}
+      ],
+      harsh: "Kayıt: Panik refleksi ölçülüyor."
+    },
+    {
+      q: "Bir daha linke tıklamadan önce düşünecek misin? (yapraaaam)",
+      a: [
+        {t:"Evet", s:"Not: Gelişim modu"},
+        {t:"Hayır", s:"Not: Refleks modu"}
+      ],
+      harsh: "Son kontrol: Muhakeme puanı güncelleniyor."
+    }
+  ];
+
+  // skorlar (görsel rapor için)
+  let step = -1;          // akış adımı
+  let score = 0;          // tutarlılık vb. fake
+  let panic = 0;          // panik vb. fake
+  let takeoverShown = false;
+
+  function renderHome(){
+    setStatus(true, "Sistem hazır");
+    app.innerHTML = `
+      <div class="hero">
+        <h1>Cesaret Testi — Sert Sürüm</h1>
+        <p>
+          10 soru. Kaçış yok. Bazı ekranlar “fazla gerçek” gelebilir.
+          <br>Kurallar: Küfür yok. Bahane yok. “Ben yapmam” yok.
+        </p>
+        <div class="btnrow">
+          <button class="btn-primary" id="startBtn" type="button">Teste başla</button>
+          <button class="btn-ghost" id="infoBtn" type="button">Bilgi</button>
+        </div>
+        <div class="mini hidden" id="infoBox">
+          Bu bir şaka testidir. “Ele geçirildi” ekranı tamamen görsel efekt + yazıdır.
+          Hiçbir veri toplanmaz veya gönderilmez.
+        </div>
+      </div>
+    `;
+    document.getElementById('startBtn').onclick = () => next();
+    document.getElementById('infoBtn').onclick = () => {
+      document.getElementById('infoBox').classList.toggle('hidden');
+    };
+  }
+
+  function renderQuestion(i){
+    const item = quiz[i];
+    const progress = Math.round((i / quiz.length) * 100);
+
+    app.innerHTML = `
+      <div class="q">
+        <div class="qhead">
+          <div>
+            <div class="qnum">Soru ${i+1} / ${quiz.length}</div>
+            <div class="qtext">${item.q}</div>
+          </div>
+          <p class="hint">${item.harsh}</p>
+        </div>
+
+        <div class="choices">
+          <button class="choice" type="button" data-choice="0">
+            <span>${item.a[0].t}</span>
+            <small>${item.a[0].s}</small>
+          </button>
+          <button class="choice" type="button" data-choice="1">
+            <span>${item.a[1].t}</span>
+            <small>${item.a[1].s}</small>
+          </button>
+        </div>
+
+        <div class="meter">
+          <span>İlerleme</span>
+          <div class="bar"><div class="fill" id="fill"></div></div>
+          <span>${progress}%</span>
+        </div>
+      </div>
+    `;
+
+    requestAnimationFrame(()=> {
+      document.getElementById('fill').style.width = progress + "%";
+    });
+
+    [...app.querySelectorAll('.choice')].forEach(btn=>{
+      btn.onclick = () => {
+        const c = Number(btn.getAttribute('data-choice'));
+
+        // ufak fake skor
+        if (i === 1) score += (c===0 ? 2 : 7);
+        if (i === 3) score += (c===0 ? 3 : 6);
+        if (i === 6) score += (c===0 ? 6 : 8);
+        if (i === 8) panic += (c===0 ? 1 : 7);
+        if (i === 9) score += (c===0 ? 8 : 2);
+
+        next();
+      };
+    });
+  }
+
+  // 10–15 saniyelik takeover (uzun)
+  function showTakeover(){
+    setStatus(false, "Kritik uyarı");
+    overlay.classList.add('on');
+    overlay.setAttribute('aria-hidden','false');
+
+    continueBtn.style.display = "none";
+    logEl.textContent = "";
+    pfill.style.width = "0%";
+    pctEl.textContent = "0%";
+
+    const os = guessOS();
+
+    const baseLines = [
+      `[${nowTime()}] <g>Oturum</g> : bağlantı doğrulandı`,
+      `[${nowTime()}] <w>Denetim</w> : tarayıcı katmanı inceleniyor`,
+      `[${nowTime()}] <r>Uyarı</r> : şüpheli etkileşim örüntüsü`,
+      `[${nowTime()}] Sistem : ortam = ${os}`,
+      `[${nowTime()}] <w>Yetki</w> : geçici kısıtlar uygulanıyor`,
+      `[${nowTime()}] <r>Kilit</r> : çıkış eylemleri sınırlandı`,
+      `[${nowTime()}] <w>Tarama</w> : davranış profili çıkarılıyor`,
+      `[${nowTime()}] <w>Kontrol</w> : “özgüven / tutarlılık” ölçümü`,
+      `[${nowTime()}] <r>Bulgu</r> : yüksek iddia, değişken karar`,
+      `[${nowTime()}] <w>İşlem</w> : doğrulama paketi hazırlanıyor`,
+      `[${nowTime()}] <w>İşlem</w> : kayıt oluşturuluyor`,
+      `[${nowTime()}] <r>Not</r> : bu ekran görsel efekt olabilir…`,
+      `[${nowTime()}] <w>Devam</w> : son aşamaya geçiliyor`,
+    ];
+
+    const extras = [
+      `[${nowTime()}] <r>Uyarı</r> : “sekme kapatma” girişimi algılandı`,
+      `[${nowTime()}] <w>Denetim</w> : tıklama gecikmesi ölçüldü`,
+      `[${nowTime()}] <r>Risk</r> : acele karar olasılığı`,
+      `[${nowTime()}] <w>Not</w> : sakin ol, süreç sürüyor`,
+      `[${nowTime()}] <w>Analiz</w> : ‘kaçış’ davranışı taranıyor`,
+      `[${nowTime()}] <r>Gözlem</r> : savunma mekanizması tetikleniyor`,
+    ];
+
+    function pushLine(raw){
+      let s = raw
+        .replace(/<g>/g,'<span class="g">').replace(/<\/g>/g,'</span>')
+        .replace(/<w>/g,'<span class="w">').replace(/<\/w>/g,'</span>')
+        .replace(/<r>/g,'<span class="r">').replace(/<\/r>/g,'</span>');
+      const div = document.createElement('div');
+      div.innerHTML = s;
+      logEl.appendChild(div);
+      logEl.scrollTop = logEl.scrollHeight;
+    }
+
+    // şok başlangıcı
+    vib([80,40,80,40,160]);
+    scanbox.classList.add('shake');
+    setTimeout(()=>scanbox.classList.remove('shake'), 1600);
+
+    let pct = 0;
+    let idx = 0;
+
+    // hedef: ~12 saniye (10–15 arası)
+    // 12sn / 160ms ≈ 75 tick
+    const tickMs = 160;
+
+    const tick = setInterval(()=>{
+      // ilerleme: yavaş + duraksamalı
+      let inc;
+      if (pct < 25) inc = 1 + Math.random()*2.2;        // 1–3
+      else if (pct < 60) inc = 1 + Math.random()*2.8;   // 1–3.8
+      else if (pct < 85) inc = 0.6 + Math.random()*2.0; // 0.6–2.6
+      else inc = 0.4 + Math.random()*1.2;               // 0.4–1.6
+
+      // bazen beklesin
+      if (Math.random() < 0.12) inc = 0;
+
+      pct = clamp(Math.floor(pct + inc), 0, 100);
+      pfill.style.width = pct + "%";
+      pctEl.textContent = pct + "%";
+
+      // log akışı: sık
+      if (idx < baseLines.length && (pct > (idx+1)*7 || Math.random() > 0.55)){
+        pushLine(baseLines[idx++]);
+      } else if (Math.random() > 0.78){
+        pushLine(extras[Math.floor(Math.random()*extras.length)]);
+      }
+
+      // küçük titreşimler
+      if (pct === 33 || pct === 66 || pct === 90){
+        vib(70);
+        scanbox.classList.add('shake');
+        setTimeout(()=>scanbox.classList.remove('shake'), 700);
+      }
+
+      if (pct >= 100){
+        clearInterval(tick);
+        pushLine(`[${nowTime()}] <r>KESİN</r> : panik seviyesi ölçüldü`);
+        pushLine(`[${nowTime()}] <g>Tamam</g> : devam için onay bekleniyor`);
+        vib([120,60,120]);
+
+        continueBtn.style.display = "inline-block";
+        continueBtn.onclick = () => {
+          overlay.classList.remove('on');
+          overlay.setAttribute('aria-hidden','true');
+          setStatus(true, "Devam ediliyor");
+          next(); // 9. soruya geç
+        };
+      }
+    }, tickMs);
+  }
+
+  function renderFinal(){
+    setStatus(true, "Rapor hazır");
+
+    const got = clamp(72 + Math.floor(Math.random()*18), 72, 89);
+    const calm = clamp(100 - (panic*9), 45, 98);
+    const tut = clamp(40 + (score*2), 40, 99);
+
+    app.innerHTML = `
+      <div class="final">
+        <h2>Rapor tamamlandı ✅</h2>
+        <p>Sonuçlar işlendi. Bazı veriler egoyu dürtebilir.</p>
+
+        <div class="q" style="margin-top:14px">
+          <div class="qhead">
+            <div>
+              <div class="qnum">Analiz</div>
+              <div class="qtext">Özgüven var. Tutarlılık… tartışmalı.</div>
+            </div>
+            <p class="hint">Bu rapor şaka amaçlıdır.</p>
+          </div>
+
+          <div class="mini">
+            <b>Göt olma olasılığı:</b> <span style="color:var(--warn); font-weight:900">${got}%</span><br>
+            <b>Soğukkanlılık:</b> <span style="color:var(--good); font-weight:900">${calm}%</span><br>
+            <b>Tutarlılık:</b> <span style="color:var(--bad); font-weight:900">${tut}%</span>
+          </div>
+
+          <div class="mini" style="margin-top:12px">
+            <b>Telafi protokolü:</b><br>
+            Bu testi bitiren kişi, “haklı çıkma” hakkını geçici olarak kaybeder ve
+            <b>kahve ısmarlayarak</b> sistemi normale döndürür. ☕🙂
+          </div>
+
+          <div class="btnrow" style="margin-top:14px">
+            <button class="btn-primary" id="restart" type="button">Tekrar yap</button>
+            <button class="btn-ghost" id="copy" type="button">Link kopyala</button>
+          </div>
+
+          <div class="mini" id="copied" style="display:none; margin-top:12px">
+            Kopyalama tarayıcı izinlerine bağlıdır. Olmazsa adres çubuğundan kopyala.
+          </div>
+
+          <div class="mini" style="margin-top:12px">
+            <b>Güvenlik notu:</b> yapraammm
+            “Ele geçirildi” ekranı tamamen görsel efekt + yazıdır.
+          </div>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('restart').onclick = () => {
+      step = -1; score = 0; panic = 0; takeoverShown = false;
+      renderHome();
+    };
+    document.getElementById('copy').onclick = async () => {
+      const text = location.href;
+      try{
+        await navigator.clipboard.writeText(text);
+        const c = document.getElementById('copied');
+        c.style.display = "block";
+        c.textContent = "Link panoya kopyalandı. (Olmadıysa adres çubuğundan kopyala.)";
+      }catch(e){
+        document.getElementById('copied').style.display = "block";
+      }
+    };
+  }
+
+  function next(){
+    step++;
+
+    // step 0..9 -> sorular
+    // 8. sorudan sonra takeover (yani soru index 7 cevaplandıktan sonra)
+    // Mantık: Her cevap sonrası next() çağrılıyor.
+    // step değerleri:
+    // step=0 -> soru 1
+    // ...
+    // step=7 -> soru 8
+    // step=8 -> TAKEOVER
+    // step=9 -> soru 9
+    // step=10 -> soru 10
+    // step=11 -> final
+    if (step === 0) { renderQuestion(0); return; }
+    if (step === 1) { renderQuestion(1); return; }
+    if (step === 2) { renderQuestion(2); return; }
+    if (step === 3) { renderQuestion(3); return; }
+    if (step === 4) { renderQuestion(4); return; }
+    if (step === 5) { renderQuestion(5); return; }
+    if (step === 6) { renderQuestion(6); return; }
+    if (step === 7) { renderQuestion(7); return; }
+
+    if (step === 8 && !takeoverShown){
+      takeoverShown = true;
+      showTakeover();
+      return;
+    }
+
+    if (step === 9) { renderQuestion(8); return; }
+    if (step === 10){ renderQuestion(9); return; }
+
+    renderFinal();
+  }
+
+  // start
+  renderHome();
+  // start button triggers next()
+  document.addEventListener('click', (e)=>{
+    if (e.target && e.target.id === 'startBtn') next();
+  }, {capture:true});
+})();
+</script>
+</body>
+</html>
